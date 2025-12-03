@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTT Perception in India | Advanced Analytics Report</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent2: #0f3460;
+            --gold: #d4af37;
+            --text: #eaeaea;
+            --text-muted: #a0a0a0;
+            --card-bg: rgba(22, 33, 62, 0.85);
+            --gradient1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(15, 52, 96, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(102, 126, 234, 0.2) 0%, transparent 50%),
+                var(--primary);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+
+        .header {
+            padding: 40px 60px;
+            background: linear-gradient(180deg, rgba(26, 26, 46, 0.95) 0%, transparent 100%);
+        }
+
+        .header-content { max-width: 1400px; margin: 0 auto; }
+
+        .logo { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+
+        .logo-icon {
+            width: 50px; height: 50px;
+            background: var(--gradient2);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; font-weight: 600;
+            color: var(--gold);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px; font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px; line-height: 1.2;
+        }
+
+        .subtitle { font-size: 20px; color: var(--text-muted); font-weight: 300; }
+
+        .meta-info { display: flex; gap: 30px; margin-top: 20px; flex-wrap: wrap; }
+
+        .meta-item {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 20px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .meta-item span:first-child { color: var(--accent); font-weight: 600; }
+
+        .nav-container {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 0 60px;
+        }
+
+        .nav-tabs {
+            display: flex; gap: 5px;
+            max-width: 1400px; margin: 0 auto;
+            overflow-x: auto; padding: 15px 0;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: transparent; border: none;
+            color: var(--text-muted);
+            font-size: 14px; font-weight: 500;
+            cursor: pointer; border-radius: 25px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-tab:hover { background: rgba(233, 69, 96, 0.2); color: var(--text); }
+        .nav-tab.active { background: var(--accent); color: white; box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4); }
+
+        .main-content { max-width: 1400px; margin: 0 auto; padding: 40px 60px; }
+
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section { margin-bottom: 50px; }
+        .section-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .section-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; }
+        h3 { font-size: 18px; font-weight: 600; margin-bottom: 15px; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px; padding: 30px;
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            margin-bottom: 25px;
+        }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 30px; }
+        .card-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 16px; padding: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+        .stat-card.accent1::before { background: var(--gradient1); }
+        .stat-card.accent2::before { background: var(--gradient2); }
+        .stat-card.accent3::before { background: var(--gradient3); }
+        .stat-card.accent4::before { background: var(--gradient4); }
+
+        .stat-number { font-size: 48px; font-weight: 700; font-family: 'Playfair Display', serif; margin-bottom: 5px; }
+        .stat-card.accent1 .stat-number { color: #667eea; }
+        .stat-card.accent2 .stat-number { color: #f5576c; }
+        .stat-card.accent3 .stat-number { color: #4facfe; }
+        .stat-card.accent4 .stat-number { color: #43e97b; }
+        .stat-label { color: var(--text-muted); font-size: 13px; }
+
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 20px; padding: 30px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 25px;
+        }
+
+        .chart-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .chart-wrapper { position: relative; height: 350px; }
+        .chart-wrapper.small { height: 280px; }
+        .chart-wrapper.medium { height: 320px; }
+
+        .insight-box {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.15) 0%, rgba(15, 52, 96, 0.15) 100%);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 16px; padding: 25px; margin-top: 20px;
+        }
+
+        .insight-box h4 {
+            color: var(--accent);
+            font-size: 14px; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .insight-box p { color: var(--text); line-height: 1.7; font-size: 15px; }
+
+        /* Methodology Box */
+        .methodology-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 16px; padding: 25px; margin-bottom: 20px;
+        }
+
+        .methodology-box h4 {
+            color: #667eea;
+            font-size: 14px; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .methodology-box p, .methodology-box ul { color: var(--text); line-height: 1.7; font-size: 14px; }
+        .methodology-box ul { margin-left: 20px; margin-top: 10px; }
+        .methodology-box li { margin-bottom: 6px; }
+        .methodology-box code { background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+
+        /* How to Read Box */
+        .howto-box {
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.15) 0%, rgba(56, 249, 215, 0.15) 100%);
+            border: 1px solid rgba(67, 233, 123, 0.3);
+            border-radius: 16px; padding: 25px; margin-bottom: 20px;
+        }
+
+        .howto-box h4 {
+            color: #43e97b;
+            font-size: 14px; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .howto-box p, .howto-box ul { color: var(--text); line-height: 1.7; font-size: 14px; }
+        .howto-box ul { margin-left: 20px; margin-top: 10px; }
+        .howto-box li { margin-bottom: 6px; }
+
+        /* Recommendation Box */
+        .recommendation-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(254, 225, 64, 0.15) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 16px; padding: 25px; margin-top: 20px;
+        }
+
+        .recommendation-box h4 {
+            color: var(--gold);
+            font-size: 14px; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .recommendation-box p, .recommendation-box ul { color: var(--text); line-height: 1.7; font-size: 14px; }
+        .recommendation-box ul { margin-left: 20px; margin-top: 10px; }
+        .recommendation-box li { margin-bottom: 8px; }
+        .recommendation-box strong { color: var(--gold); }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .data-table th { background: rgba(233, 69, 96, 0.2); color: var(--text); padding: 15px; text-align: left; font-weight: 600; font-size: 14px; }
+        .data-table td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+        .data-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+        .verbatim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+
+        .verbatim-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px; padding: 20px;
+            border-left: 4px solid;
+            transition: transform 0.3s ease;
+        }
+        .verbatim-card:hover { transform: translateX(5px); }
+        .verbatim-card.positive { border-color: #43e97b; }
+        .verbatim-card.negative { border-color: #f5576c; }
+        .verbatim-card.neutral { border-color: #4facfe; }
+        .verbatim-card.complex { border-color: #d4af37; }
+        .verbatim-text { font-style: italic; color: var(--text); line-height: 1.6; margin-bottom: 10px; }
+        .verbatim-meta { font-size: 12px; color: var(--text-muted); }
+
+        .persona-card {
+            background: var(--card-bg);
+            border-radius: 20px; padding: 30px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .persona-avatar {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; margin-bottom: 20px;
+        }
+
+        .persona-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; margin-bottom: 5px; }
+        .persona-type { color: var(--accent); font-size: 14px; margin-bottom: 20px; }
+
+        .persona-traits { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .trait-tag { padding: 6px 14px; background: rgba(255,255,255,0.05); border-radius: 20px; font-size: 12px; color: var(--text-muted); }
+
+        .persona-quote {
+            font-style: italic; color: var(--text-muted);
+            padding: 15px; background: rgba(255,255,255,0.03);
+            border-radius: 10px; border-left: 3px solid var(--accent);
+        }
+
+        .cluster-card {
+            background: var(--card-bg);
+            border-radius: 16px; padding: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .cluster-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .cluster-size { font-size: 36px; font-weight: 700; font-family: 'Playfair Display', serif; }
+        .cluster-pct { font-size: 14px; color: var(--text-muted); }
+
+        .cluster-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
+        .cluster-bar-fill { height: 100%; border-radius: 4px; }
+
+        .exec-summary {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(15, 52, 96, 0.2) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px; padding: 40px; margin-bottom: 40px;
+        }
+
+        .exec-summary h2 { color: var(--gold); margin-bottom: 25px; }
+        .exec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .exec-item { display: flex; gap: 15px; }
+        .exec-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .exec-content h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+        .exec-content p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        .theme-bar { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .theme-name { width: 180px; font-size: 14px; flex-shrink: 0; }
+        .theme-progress { flex: 1; height: 28px; background: rgba(255,255,255,0.1); border-radius: 14px; overflow: hidden; }
+        .theme-progress-fill {
+            height: 100%; border-radius: 14px;
+            display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 12px; font-size: 12px; font-weight: 600;
+            color: white; transition: width 1s ease;
+            min-width: 45px;
+        }
+
+        .word-cloud {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            padding: 20px; background: rgba(255,255,255,0.02); border-radius: 12px;
+        }
+        .word-cloud span {
+            padding: 8px 16px; border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            transition: transform 0.2s;
+        }
+        .word-cloud span:hover { transform: scale(1.1); }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .matrix-cell {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .matrix-cell h4 { font-size: 24px; margin-bottom: 5px; }
+        .matrix-cell p { font-size: 12px; color: var(--text-muted); }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            margin: 40px 0;
+        }
+
+        .analysis-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--gradient1);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .footer { text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 50px; }
+
+        @media (max-width: 768px) {
+            .header, .main-content, .nav-container { padding-left: 20px; padding-right: 20px; }
+            h1 { font-size: 32px; }
+            .nav-tab { padding: 10px 16px; font-size: 12px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .matrix-grid { grid-template-columns: 1fr; }
+        }
+
+        .animate-in { opacity: 0; transform: translateY(30px); animation: slideUp 0.6s ease forwards; }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Animated Cube Logo */
+        .logo-container{
+            display:inline-block;
+            perspective:1000px;
+            position:relative;
+            z-index:2;
+            background: rgba(233, 69, 96, 0.15);
+            border-radius: 50%;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .cube{
+            --cube-size:50px;
+            width:var(--cube-size);
+            height:var(--cube-size);
+            position:relative;
+            transform-style:preserve-3d;
+            animation:rotateCube 8s infinite linear
+        }
+        @keyframes rotateCube{
+            0%{transform:rotateX(0) rotateY(0)}
+            100%{transform:rotateX(360deg) rotateY(360deg)}
+        }
+        .cube-face{
+            position:absolute;
+            width:var(--cube-size);
+            height:var(--cube-size);
+            border:3px solid rgba(255,255,255,.95);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:calc(var(--cube-size) * 0.3);
+            font-weight:800;
+            color:#fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .front{background:linear-gradient(135deg,rgba(255,193,7,.95),rgba(255,152,0,.95));transform:translateZ(calc(var(--cube-size)/2))}
+        .back{background:linear-gradient(135deg,rgba(156,39,176,.95),rgba(103,58,183,.95));transform:rotateY(180deg) translateZ(calc(var(--cube-size)/2))}
+        .left{background:linear-gradient(135deg,rgba(33,150,243,.95),rgba(3,169,244,.95));transform:rotateY(-90deg) translateZ(calc(var(--cube-size)/2))}
+        .right{background:linear-gradient(135deg,rgba(76,175,80,.95),rgba(139,195,74,.95));transform:rotateY(90deg) translateZ(calc(var(--cube-size)/2))}
+        .top{background:linear-gradient(135deg,rgba(244,67,54,.95),rgba(233,30,99,.95));transform:rotateX(90deg) translateZ(calc(var(--cube-size)/2))}
+        .bottom{background:linear-gradient(135deg,rgba(0,188,212,.95),rgba(0,150,136,.95));transform:rotateX(-90deg) translateZ(calc(var(--cube-size)/2))}
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-container">
+                    <div id="header-cube"></div>
+                </div>
+                <span class="logo-text">insights3D</span>
+            </div>
+            <h1>OTT Perception in India</h1>
+            <p class="subtitle">Advanced Analytics Report | Regulation, Content Quality & OTT Viewer Attitudes</p>
+            <div class="meta-info">
+                <div class="meta-item"><span>📋</span><span>n = 182 Respondents</span></div>
+                <div class="meta-item"><span>🌍</span><span>Instant</span></div>
+                <div class="meta-item"><span>📅</span><span>December 2025</span></div>
+                <div class="meta-item"><span>📍</span><span>India-focused</span></div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('executive')">Executive Summary</button>
+            <button class="nav-tab" onclick="showTab('regulation')">Regulation Analysis</button>
+            <button class="nav-tab" onclick="showTab('attitudes')">Attitude Mapping</button>
+            <button class="nav-tab" onclick="showTab('verbatim')">Verbatim Intelligence</button>
+            <button class="nav-tab" onclick="showTab('platforms')">Platform Analysis</button>
+            <button class="nav-tab" onclick="showTab('clustering')">Segmentation</button>
+            <button class="nav-tab" onclick="showTab('regression')">Predictive Model</button>
+            <button class="nav-tab" onclick="showTab('personas')">AI Personas</button>
+            <button class="nav-tab" onclick="showTab('demographics')">Demographics</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <!-- Tab 1: Executive Summary (FULL ORIGINAL) -->
+        <div id="executive" class="tab-content active">
+            <div class="exec-summary animate-in">
+                <h2>🎯 Executive Summary</h2>
+                <div class="exec-grid">
+                    <div class="exec-item">
+                        <div class="exec-icon" style="background: var(--gradient2);">📊</div>
+                        <div class="exec-content">
+                            <h4>Regulation Support: 62.6%</h4>
+                            <p>Clear majority favor OTT regulation in India. Only 29.7% oppose, with 7.7% undecided. This represents a strong mandate for some form of oversight.</p>
+                        </div>
+                    </div>
+                    <div class="exec-item">
+                        <div class="exec-icon" style="background: var(--gradient1);">👶</div>
+                        <div class="exec-content">
+                            <h4>Parent Factor: +17.4pp</h4>
+                            <p>Parents show 63.3% support vs 45.8% for non-parents. Parental status is the strongest demographic predictor of regulation attitudes.</p>
+                        </div>
+                    </div>
+                    <div class="exec-item">
+                        <div class="exec-icon" style="background: var(--gradient3);">⭐</div>
+                        <div class="exec-content">
+                            <h4>Content Rating: 6.4/10</h4>
+                            <p>Moderate satisfaction with OTT content quality. Median rating is 7/10, indicating generally positive but not exceptional perception.</p>
+                        </div>
+                    </div>
+                    <div class="exec-item">
+                        <div class="exec-icon" style="background: var(--gradient4);">🎭</div>
+                        <div class="exec-content">
+                            <h4>3 Distinct Segments</h4>
+                            <p>K-means clustering reveals: Satisfied Pro-Regulators (43.5%), Critical Cultural Conservatives (27.6%), and Liberal Freedom Advocates (28.8%).</p>
+                        </div>
+                    </div>
+                    <div class="exec-item">
+                        <div class="exec-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">📝</div>
+                        <div class="exec-content">
+                            <h4>Key Verbatim Theme: Content</h4>
+                            <p>33.6% of verbatims mention content quality concerns. Child protection and regulation needs follow closely at 32.9% and 17.5%.</p>
+                        </div>
+                    </div>
+                    <div class="exec-item">
+                        <div class="exec-icon" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">🎯</div>
+                        <div class="exec-content">
+                            <h4>Model Accuracy: 80.2%</h4>
+                            <p>Logistic regression predicts regulation stance with 80.2% accuracy using attitude statements. Govt regulation belief is strongest predictor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section animate-in delay-1">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient1);">📈</div>
+                    <h2>Key Metrics at a Glance</h2>
+                </div>
+                <div class="card-grid">
+                    <div class="stat-card accent1">
+                        <div class="stat-number">62.6%</div>
+                        <div class="stat-label">Support OTT Regulation</div>
+                    </div>
+                    <div class="stat-card accent2">
+                        <div class="stat-number">6.4</div>
+                        <div class="stat-label">Avg Content Quality Rating (0-10)</div>
+                    </div>
+                    <div class="stat-card accent3">
+                        <div class="stat-number">59%</div>
+                        <div class="stat-label">Agree OTT Needs Govt Regulation</div>
+                    </div>
+                    <div class="stat-card accent4">
+                        <div class="stat-number">72.5%</div>
+                        <div class="stat-label">Say Parents Are Responsible</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card animate-in delay-2">
+                <h3>🎯 Strategic Implications for Stakeholders</h3>
+                <div class="verbatim-grid">
+                    <div class="verbatim-card positive">
+                        <div class="verbatim-text"><strong>For OTT Platforms:</strong> Invest in robust parental controls and age-rating systems. Self-regulation is preferred over government intervention by a significant minority. Proactive measures can preempt stricter regulations.</div>
+                    </div>
+                    <div class="verbatim-card neutral">
+                        <div class="verbatim-text"><strong>For Policymakers:</strong> The mandate exists but approach matters. Consider industry self-regulatory bodies before government intervention. Focus on child protection while preserving creative freedom.</div>
+                    </div>
+                    <div class="verbatim-card negative">
+                        <div class="verbatim-text"><strong>For Content Creators:</strong> Balance creative expression with cultural sensitivity. The 40% who believe OTT spoils culture cannot be ignored. Family-friendly content streams may capture underserved segments.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Regulation Analysis (FULL ORIGINAL) -->
+        <div id="regulation" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient2);">⚖️</div>
+                    <h2>Q1: Should OTT Be Regulated in India?</h2>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Regulation Stance Distribution</div>
+                        <div class="chart-wrapper">
+                            <canvas id="q1Chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Key Findings</h3>
+                        <table class="data-table">
+                            <tr><th>Response</th><th>Count</th><th>Percentage</th></tr>
+                            <tr><td>✅ Yes (Favor Regulation)</td><td>114</td><td>62.6%</td></tr>
+                            <tr><td>❌ No (Oppose Regulation)</td><td>54</td><td>29.7%</td></tr>
+                            <tr><td>🤷 No Opinion</td><td>14</td><td>7.7%</td></tr>
+                        </table>
+                        
+                        <div class="insight-box">
+                            <h4>💡 Key Insight</h4>
+                            <p>A clear <strong>2:1 ratio</strong> favors regulation over opposition. The small "No Opinion" segment (7.7%) suggests this is a topic most respondents have considered and formed views on.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section animate-in delay-1">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient3);">👥</div>
+                    <h2>Regulation Support by Demographics</h2>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">👶 By Parental Status</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="parentChart"></canvas>
+                        </div>
+                        <div class="insight-box">
+                            <h4>💡 Parental Effect</h4>
+                            <p>Parents are <strong>17.4 percentage points more likely</strong> to favor regulation (63.3% vs 45.8%). Child protection is a primary driver.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">📅 By Age Group</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="ageChart"></canvas>
+                        </div>
+                        <div class="insight-box">
+                            <h4>💡 Age Pattern</h4>
+                            <p>Support for regulation increases with age, peaking at 68.8% among 50-60 year olds. Younger cohorts (19-25) show only 25% support—a generational divide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card animate-in delay-2">
+                <h3>📊 Statistical Significance Tests</h3>
+                <table class="data-table">
+                    <tr><th>Test</th><th>Chi-Square (χ²)</th><th>p-value</th><th>Interpretation</th></tr>
+                    <tr><td>Q1 × Has Children</td><td>2.691</td><td>0.260</td><td>⚠️ Not significant at p<0.05. Trend visible but needs larger sample.</td></tr>
+                    <tr><td>Q1 × Gender</td><td>1.007</td><td>0.604</td><td>✅ No significant gender difference in regulation attitudes.</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 3: Attitude Mapping (FULL ORIGINAL) -->
+        <div id="attitudes" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient1);">🧠</div>
+                    <h2>Q4: Attitude Statement Analysis</h2>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-title">📊 Agreement Levels Across All Statements</div>
+                    <div class="chart-wrapper" style="height: 400px;">
+                        <canvas id="q4Chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Statement Rankings (by Agreement)</h3>
+                        <table class="data-table">
+                            <tr><th>Statement</th><th>% Agree/Strongly</th></tr>
+                            <tr><td>Parents are responsible for censorship</td><td><strong>72.5%</strong></td></tr>
+                            <tr><td>OTT needs govt regulation</td><td>59.0%</td></tr>
+                            <tr><td>OTT not suitable for children</td><td>58.8%</td></tr>
+                            <tr><td>OTT spoiling Indian culture</td><td>39.9%</td></tr>
+                            <tr><td>Regulation against freedom of expression</td><td>38.0%</td></tr>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🎯 Attitude Insights</h3>
+                        <div class="insight-box">
+                            <h4>💡 The Consensus</h4>
+                            <p><strong>Parental Responsibility:</strong> 72.5% agree parents should control what children watch. This is the highest consensus point.</p>
+                        </div>
+                        <div class="insight-box" style="margin-top: 15px;">
+                            <h4>💡 The Tension</h4>
+                            <p><strong>Freedom vs Regulation:</strong> Only 38% see regulation as against freedom—most don't view it as censorship.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section animate-in delay-1">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient4);">🔗</div>
+                    <h2>Correlation Analysis</h2>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-title">📊 Key Attitude Correlations</div>
+                    <div class="chart-wrapper" style="height: 350px;">
+                        <canvas id="corrChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Key Correlations Discovered</h3>
+                    <table class="data-table">
+                        <tr><th>Variable Pair</th><th>Correlation (r)</th><th>Interpretation</th></tr>
+                        <tr><td>Govt Regulation ↔ Freedom Expression</td><td><strong>-0.565</strong></td><td>🔴 Strong inverse: Pro-regulation respondents don't see it as anti-freedom</td></tr>
+                        <tr><td>Content Quality ↔ Freedom Expression</td><td><strong>-0.452</strong></td><td>🔴 Higher quality raters tend to oppose regulation-as-censorship view</td></tr>
+                        <tr><td>Child Suitable ↔ Spoiling Culture</td><td><strong>0.449</strong></td><td>🟢 Child safety concerns link with cultural preservation concerns</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: ENHANCED Verbatim Intelligence (NEW ADVANCED VERSION) -->
+        <div id="verbatim" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient2);">💬</div>
+                    <h2>Q2: Advanced Verbatim Intelligence</h2>
+                </div>
+                
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3>📖 About This Analysis</h3>
+                    <p style="color: var(--text-muted); line-height: 1.8;">This section applies <strong>Natural Language Processing (NLP)</strong> techniques to extract deeper meaning from the 143 open-ended responses to Q2: <em>"What are your views on OTT regulations in India?"</em> Beyond simple keyword counting, we analyze <strong>how</strong> people argue, <strong>what values</strong> drive them, and <strong>how emotional</strong> they are—providing strategic insights unavailable from structured questions alone.</p>
+                </div>
+                
+                <div class="card-grid-3">
+                    <div class="stat-card accent1">
+                        <div class="stat-number">143</div>
+                        <div class="stat-label">Total Verbatims (78.6% response rate)</div>
+                    </div>
+                    <div class="stat-card accent2">
+                        <div class="stat-number">13.8</div>
+                        <div class="stat-label">Avg Words per Response</div>
+                    </div>
+                    <div class="stat-card accent3">
+                        <div class="stat-number">84.6%</div>
+                        <div class="stat-label">Low Emotional Intensity</div>
+                    </div>
+                    <div class="stat-card accent4">
+                        <div class="stat-number">19.6%</div>
+                        <div class="stat-label">Solution-Oriented</div>
+                    </div>
+                    <div class="stat-card accent1">
+                        <div class="stat-number">9.1%</div>
+                        <div class="stat-label">High Cognitive Complexity</div>
+                    </div>
+                    <div class="stat-card accent2">
+                        <div class="stat-number">60.1%</div>
+                        <div class="stat-label">Simple Assertions</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ANALYSIS 1: Value System Mapping -->
+            <div class="section animate-in delay-1">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient1);"><span class="analysis-number">1</span></div>
+                    <h2>Value System Mapping</h2>
+                </div>
+                
+                <div class="methodology-box">
+                    <h4>🔬 Methodology</h4>
+                    <p><strong>Data Source:</strong> Q2 verbatim responses (n=143)</p>
+                    <p style="margin-top: 10px;"><strong>How It's Derived:</strong> Each verbatim is scanned for keywords associated with 6 pre-defined value systems. A response can map to multiple values.</p>
+                    <ul>
+                        <li><strong>QUALITY:</strong> "quality", "content", "good", "bad", "vulgar", "violence"</li>
+                        <li><strong>ORDER:</strong> "regulate", "regulation", "control", "censor", "law", "guideline"</li>
+                        <li><strong>PROTECTION:</strong> "protect", "child", "children", "safe", "safety", "harm", "minor"</li>
+                        <li><strong>AUTONOMY:</strong> "parent", "responsibility", "decide", "viewer", "market", "demand"</li>
+                        <li><strong>FREEDOM:</strong> "freedom", "liberty", "choice", "individual", "expression", "creativity"</li>
+                        <li><strong>TRADITION:</strong> "culture", "tradition", "values", "indian", "moral", "religion"</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="theme-bar">
+                        <div class="theme-name">🎬 QUALITY</div>
+                        <div class="theme-progress">
+                            <div class="theme-progress-fill" style="width: 43.4%; background: var(--gradient2);">43.4%</div>
+                        </div>
+                    </div>
+                    <div class="theme-bar">
+                        <div class="theme-name">⚖️ ORDER</div>
+                        <div class="theme-progress">
+                            <div class="theme-progress-fill" style="width: 33.6%; background: var(--gradient1);">33.6%</div>
+                        </div>
+                    </div>
+                    <div class="theme-bar">
+                        <div class="theme-name">🛡️ PROTECTION</div>
+                        <div class="theme-progress">
+                            <div class="theme-progress-fill" style="width: 14%; background: var(--gradient3);">14.0%</div>
+                        </div>
+                    </div>
+                    <div class="theme-bar">
+                        <div class="theme-name">👤 AUTONOMY</div>
+                        <div class="theme-progress">
+                            <div class="theme-progress-fill" style="width: 10.5%; background: var(--gradient4);">10.5%</div>
+                        </div>
+                    </div>
+                    <div class="theme-bar">
+                        <div class="theme-name">🗽 FREEDOM</div>
+                        <div class="theme-progress">
+                            <div class="theme-progress-fill" style="width: 9.8%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">9.8%</div>
+                        </div>
+                    </div>
+                    <div class="theme-bar">
+                        <div class="theme-name">🏛️ TRADITION</div>
+                        <div class="theme-progress">
+                            <div class="theme-progress-fill" style="width: 9.1%; background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">9.1%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="howto-box">
+                    <h4>📖 How to Read This</h4>
+                    <ul>
+                        <li><strong>Bar length</strong> = % of verbatims mentioning keywords from that value system</li>
+                        <li>Higher % = More respondents spontaneously invoke this value when discussing OTT regulation</li>
+                        <li>QUALITY (43.4%) means 62 out of 143 respondents mentioned content quality concerns</li>
+                        <li>Values are <strong>not mutually exclusive</strong>—one response can express multiple values</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-box">
+                    <h4>💡 Key Finding</h4>
+                    <p><strong>Content QUALITY concerns dominate (43.4%)</strong>, followed by desire for ORDER (33.6%). The common "freedom vs safety" framing misses the point—respondents care most about content quality. FREEDOM values (9.8%) are cited far less than ORDER (33.6%), suggesting regulation is not perceived as oppressive by most.</p>
+                </div>
+                
+                <div class="recommendation-box">
+                    <h4>🎯 Actionable Recommendations</h4>
+                    <ul>
+                        <li><strong>For OTT Platforms:</strong> Frame messaging around "quality content" rather than "freedom of choice"—quality resonates more with this audience.</li>
+                        <li><strong>For Policymakers:</strong> Position regulation as "quality assurance" rather than "restriction"—align with dominant value system.</li>
+                        <li><strong>For Researchers:</strong> The PROTECTION value (14%) is lower than expected given 86% parent sample—investigate why child safety isn't top-of-mind despite parental status.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ANALYSIS 2: Cognitive Complexity -->
+            <div class="section animate-in delay-2">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient3);"><span class="analysis-number">2</span></div>
+                    <h2>Cognitive Complexity Analysis</h2>
+                </div>
+                
+                <div class="methodology-box">
+                    <h4>🔬 Methodology</h4>
+                    <p><strong>Data Source:</strong> Q2 verbatim responses (n=143)</p>
+                    <p style="margin-top: 10px;"><strong>How It's Derived:</strong> Cognitive complexity measures how much nuance and balanced thinking appears in responses. Each verbatim is scored based on:</p>
+                    <ul>
+                        <li><strong>Hedging words (+1):</strong> "perhaps", "maybe", "to some extent", "I think"—indicate openness to uncertainty</li>
+                        <li><strong>Conditional reasoning (+2):</strong> "if", "unless", "provided that"—shows contingent thinking</li>
+                        <li><strong>Balance acknowledgment (+2):</strong> "however", "although", "double-edged"—recognizes trade-offs</li>
+                        <li><strong>Certainty words (-0.5):</strong> "must", "always", "definitely"—reduces complexity score</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Score ranges:</strong> High (≥2), Moderate (0.1-1.9), Low (≤0)</p>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Complexity Distribution</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="complexityChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Distribution Breakdown</h3>
+                        <table class="data-table">
+                            <tr><th>Level</th><th>n</th><th>%</th><th>What It Means</th></tr>
+                            <tr><td>🔴 Low</td><td>119</td><td>83.2%</td><td>Direct, certain statements</td></tr>
+                            <tr><td>🟡 Moderate</td><td>11</td><td>7.7%</td><td>Some qualification</td></tr>
+                            <tr><td>🟢 High</td><td>13</td><td>9.1%</td><td>Nuanced, acknowledges trade-offs</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="howto-box">
+                    <h4>📖 How to Read This</h4>
+                    <ul>
+                        <li><strong>High complexity</strong> respondents acknowledge multiple perspectives (e.g., "Regulation has pros and cons...")</li>
+                        <li><strong>Low complexity</strong> respondents state firm positions without hedging (e.g., "Regulation is needed.")</li>
+                        <li>This is <strong>not about intelligence</strong>—it's about thinking style and certainty of opinions</li>
+                        <li>Survey contexts often produce lower complexity as respondents summarize views briefly</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-box">
+                    <h4>💡 Key Finding</h4>
+                    <p><strong>83.2% of respondents use simple, direct statements</strong> without acknowledging trade-offs or hedging. Only 9.1% demonstrate nuanced thinking. This suggests opinions are <strong>pre-formed and value-based</strong> rather than arrived at through careful deliberation. Persuasion will require emotional/value appeals, not rational arguments.</p>
+                </div>
+                
+                <div class="recommendation-box">
+                    <h4>🎯 Actionable Recommendations</h4>
+                    <ul>
+                        <li><strong>For Communication Strategy:</strong> Avoid complex, multi-sided arguments. Use clear, simple messaging that aligns with existing values.</li>
+                        <li><strong>For Qualitative Research:</strong> The 9.1% high-complexity respondents are ideal for in-depth interviews—they can articulate trade-offs.</li>
+                        <li><strong>For Policy Advocacy:</strong> Don't expect to change minds with facts alone. Connect to existing values (quality, protection, order).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ANALYSIS 3: Emotional Trajectory -->
+            <div class="section animate-in delay-3">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient4);"><span class="analysis-number">3</span></div>
+                    <h2>Emotional Trajectory Analysis</h2>
+                </div>
+                
+                <div class="methodology-box">
+                    <h4>🔬 Methodology</h4>
+                    <p><strong>Data Source:</strong> Q2 verbatim responses (n=143)</p>
+                    <p style="margin-top: 10px;"><strong>How It's Derived:</strong> Two dimensions are analyzed:</p>
+                    <ul>
+                        <li><strong>Dominant Emotion:</strong> Which emotional category has the most keyword matches?
+                            <ul style="margin-top: 5px; margin-left: 20px;">
+                                <li><code>CONCERN</code>: "worry", "fear", "risk", "threat", "danger"</li>
+                                <li><code>POSITIVE</code>: "good", "great", "love", "enjoy", "freedom"</li>
+                                <li><code>FRUSTRATION</code>: "too much", "sick of", "must be", "enough"</li>
+                                <li><code>NEUTRAL</code>: No strong emotional markers detected</li>
+                            </ul>
+                        </li>
+                        <li style="margin-top: 10px;"><strong>Emotional Intensity:</strong> Count of high-intensity words ("must", "totally", "extremely", "!", "destroy", "corrupt")
+                            <ul style="margin-top: 5px; margin-left: 20px;">
+                                <li><code>High</code>: 2+ intensity markers</li>
+                                <li><code>Moderate</code>: 1 marker</li>
+                                <li><code>Low</code>: 0 markers</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Dominant Emotion</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="emotionChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Emotional Intensity</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="intensityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Emotional Profile Summary</h3>
+                    <div class="matrix-grid">
+                        <div class="matrix-cell">
+                            <h4 style="color: #4facfe;">61.5%</h4>
+                            <p>NEUTRAL<br>Factual, balanced tone</p>
+                        </div>
+                        <div class="matrix-cell">
+                            <h4 style="color: #43e97b;">20.3%</h4>
+                            <p>POSITIVE<br>Pro-OTT, choice-oriented</p>
+                        </div>
+                        <div class="matrix-cell">
+                            <h4 style="color: #f5576c;">15.4%</h4>
+                            <p>FRUSTRATION<br>"Too much", "should be"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="howto-box">
+                    <h4>📖 How to Read This</h4>
+                    <ul>
+                        <li><strong>Dominant Emotion:</strong> The "flavor" of the response—is the person expressing concern, happiness, frustration, or stating facts neutrally?</li>
+                        <li><strong>Intensity:</strong> How strongly is the emotion expressed? High intensity = emphatic, urgent language.</li>
+                        <li>Neutral + Low intensity = calm, reasoned discourse (what we see here)</li>
+                        <li>Frustration + High intensity = polarized, angry debate (NOT what we see)</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-box">
+                    <h4>💡 Key Finding</h4>
+                    <p><strong>This is NOT a polarized, angry debate.</strong> 84.6% of respondents express views at low emotional intensity. 61.5% are emotionally neutral. The 15.4% showing frustration are concentrated among pro-regulation respondents unhappy with current content quality—they're frustrated with platforms, not the regulation debate itself.</p>
+                </div>
+                
+                <div class="recommendation-box">
+                    <h4>🎯 Actionable Recommendations</h4>
+                    <ul>
+                        <li><strong>For OTT Platforms:</strong> The audience is calm and reasonable—don't use defensive or combative messaging. Meet reason with reason.</li>
+                        <li><strong>For Media Coverage:</strong> This is NOT a culture war issue for most respondents—avoid framing it as angry polarization.</li>
+                        <li><strong>For Policymakers:</strong> The calm emotional tenor suggests openness to dialogue. This is a consultable audience.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ANALYSIS 4: Reasoning Pattern -->
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient2);"><span class="analysis-number">4</span></div>
+                    <h2>Reasoning Pattern Analysis</h2>
+                </div>
+                
+                <div class="methodology-box">
+                    <h4>🔬 Methodology</h4>
+                    <p><strong>Data Source:</strong> Q2 verbatim responses (n=143)</p>
+                    <p style="margin-top: 10px;"><strong>How It's Derived:</strong> Each verbatim is classified by the type of reasoning used to support the stated position:</p>
+                    <ul>
+                        <li><strong>SIMPLE ASSERTION:</strong> No reasoning markers—just states a position (e.g., "Regulation is good")</li>
+                        <li><strong>NORMATIVE:</strong> Uses "should/must/ought" language (e.g., "Platforms should be regulated")</li>
+                        <li><strong>CONSEQUENTIAL:</strong> Focuses on outcomes (e.g., "This will destroy creativity")</li>
+                        <li><strong>CAUSAL:</strong> Explains why (e.g., "Because children have access...")</li>
+                        <li><strong>COMPARATIVE:</strong> Compares options (e.g., "Better than full censorship")</li>
+                    </ul>
+                    <p style="margin-top: 10px;">The dominant reasoning type (most keyword matches) is assigned to each response.</p>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">📊 How People Argue Their Position</div>
+                        <div class="chart-wrapper medium">
+                            <canvas id="reasoningChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Reasoning Type Examples</h3>
+                        <table class="data-table">
+                            <tr><th>Type</th><th>%</th><th>Example Verbatim</th></tr>
+                            <tr><td>Simple Assertion</td><td>60.1%</td><td>"Good" / "Needed"</td></tr>
+                            <tr><td>Normative</td><td>19.6%</td><td>"Should be regulated"</td></tr>
+                            <tr><td>Consequential</td><td>10.5%</td><td>"Will harm children"</td></tr>
+                            <tr><td>Causal</td><td>7.7%</td><td>"Because of access"</td></tr>
+                            <tr><td>Comparative</td><td>2.1%</td><td>"Better than TV"</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="howto-box">
+                    <h4>📖 How to Read This</h4>
+                    <ul>
+                        <li><strong>Simple Assertion (60.1%)</strong>: The majority just state their position without explaining why—typical in survey contexts.</li>
+                        <li><strong>Normative (19.6%)</strong>: These respondents express what "should" happen—moral/value-based reasoning.</li>
+                        <li><strong>Causal (7.7%)</strong>: Only this small group explains the "because"—these are the most analytically minded.</li>
+                        <li>Higher causal/comparative = more deliberative thinking; higher assertion = more intuitive/gut response.</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-box">
+                    <h4>💡 Key Finding</h4>
+                    <p><strong>60% provide simple assertions without justification.</strong> Only 7.7% use causal reasoning (explaining WHY). Combined with low cognitive complexity, this confirms opinions are <strong>intuitive and value-driven</strong>, not the result of careful analysis. Arguments won't change minds—but aligning with existing values can.</p>
+                </div>
+                
+                <div class="recommendation-box">
+                    <h4>🎯 Actionable Recommendations</h4>
+                    <ul>
+                        <li><strong>For Focus Groups:</strong> Probe deeper—ask "why do you feel that way?" since most won't spontaneously explain their reasoning.</li>
+                        <li><strong>For Messaging:</strong> Don't over-explain. Match the simple, direct communication style of your audience.</li>
+                        <li><strong>For Segmentation:</strong> The 7.7% causal reasoners may be "persuadables"—they think analytically and may be open to evidence.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ANALYSIS 5: Verbatim-Quant Correlation -->
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient1);"><span class="analysis-number">5</span></div>
+                    <h2>Verbatim-Quantitative Correlation</h2>
+                </div>
+                
+                <div class="methodology-box">
+                    <h4>🔬 Methodology</h4>
+                    <p><strong>Data Sources:</strong></p>
+                    <ul>
+                        <li><strong>Q2 (Verbatim):</strong> Open-ended views on OTT regulation → classified into stance categories</li>
+                        <li><strong>Q1 (Quantitative):</strong> Closed-ended "Should OTT be regulated?" → Yes/No/No Opinion</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>How It's Derived:</strong></p>
+                    <ul>
+                        <li>Each Q2 verbatim is classified by <strong>argument stance</strong> using keyword matching:
+                            <ul style="margin-top: 5px; margin-left: 20px;">
+                                <li><code>PRO_REGULATION</code>: "need regulation", "must regulate", "should be controlled"</li>
+                                <li><code>ANTI_REGULATION</code>: "freedom", "individual choice", "against censorship"</li>
+                                <li><code>CONDITIONAL</code>: Contains both pro and anti signals, or uses hedging</li>
+                                <li><code>NEUTRAL</code>: No clear stance detected</li>
+                            </ul>
+                        </li>
+                        <li>The verbatim stance is then cross-tabulated with the respondent's Q1 vote</li>
+                        <li><strong>Purpose:</strong> Validate that qualitative and quantitative data tell the same story</li>
+                    </ul>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Verbatim Stance vs Q1 Vote</div>
+                        <div class="chart-wrapper medium">
+                            <canvas id="stanceQ1Chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Cross-Validation Results</h3>
+                        <table class="data-table">
+                            <tr><th>Verbatim Stance</th><th>Q1=Yes</th><th>Q1=No</th><th>Validation</th></tr>
+                            <tr><td>Pro-Regulation (n=6)</td><td>100%</td><td>0%</td><td>✅ Perfect match</td></tr>
+                            <tr><td>Anti-Regulation (n=9)</td><td>11.1%</td><td>88.9%</td><td>✅ Strong match</td></tr>
+                            <tr><td>Conditional (n=3)</td><td>33.3%</td><td>66.7%</td><td>⚠️ Lean anti</td></tr>
+                            <tr><td>Neutral (n=125)</td><td>67.2%</td><td>28.0%</td><td>➡️ Follow base rate</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="howto-box">
+                    <h4>📖 How to Read This</h4>
+                    <ul>
+                        <li><strong>Green bars</strong> = % who voted Yes on Q1; <strong>Red bars</strong> = % who voted No</li>
+                        <li><strong>Perfect alignment</strong>: If someone's verbatim says "regulation is needed" (Pro-Regulation), they should vote Yes on Q1—and 100% do</li>
+                        <li><strong>Validation logic</strong>: High alignment = data quality is good, respondents are consistent</li>
+                        <li><strong>Neutral stance</strong>: These 125 respondents didn't clearly state a position in their verbatim—their Q1 vote follows the overall sample distribution</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-box">
+                    <h4>💡 Key Finding</h4>
+                    <p><strong>Verbatim stance is a strong predictor of Q1 vote.</strong> 100% of explicitly pro-regulation verbatims voted Yes. 88.9% of anti-regulation verbatims voted No. This <strong>validates both data sources</strong>—respondents are consistent between open and closed questions. The 11.1% anti-regulation who voted Yes may have been swayed by specific concerns despite general anti-regulation stance.</p>
+                </div>
+                
+                <div class="recommendation-box">
+                    <h4>🎯 Actionable Recommendations</h4>
+                    <ul>
+                        <li><strong>For Data Quality:</strong> High qual-quant alignment confirms this is reliable data—respondents weren't satisficing or contradicting themselves.</li>
+                        <li><strong>For Verbatim Coding:</strong> The stance classification algorithm works—it correctly predicts Q1 votes. Use similar approach for future studies.</li>
+                        <li><strong>For Persuasion:</strong> The 125 "neutral" verbatim writers voted 67% Yes—they're not neutral on regulation, just didn't articulate strong reasoning. Target them with clear, simple messaging.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- ANALYSIS 6: Key Phrases & Rhetoric -->
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient3);"><span class="analysis-number">6</span></div>
+                    <h2>Key Phrase Extraction & Rhetorical Devices</h2>
+                </div>
+                
+                <div class="methodology-box">
+                    <h4>🔬 Methodology</h4>
+                    <p><strong>Data Source:</strong> Q2 verbatim responses (n=143)</p>
+                    <p style="margin-top: 10px;"><strong>Key Phrase Extraction:</strong></p>
+                    <ul>
+                        <li>All verbatims are tokenized and stopwords removed ("the", "is", "a", etc.)</li>
+                        <li><strong>Bigrams</strong> (2-word phrases) and <strong>trigrams</strong> (3-word phrases) are counted</li>
+                        <li>Top phrases reveal what language patterns are most common</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Rhetorical Device Analysis:</strong></p>
+                    <ul>
+                        <li><strong>Personal Experience:</strong> Uses "I have", "my", "we" pronouns</li>
+                        <li><strong>Authority References:</strong> Mentions "government", "law", "research", "expert"</li>
+                        <li><strong>Concrete Examples:</strong> Uses "for example", "such as", "like"</li>
+                        <li><strong>Rhetorical Questions:</strong> Contains "?"</li>
+                    </ul>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Top Key Phrases (Bigrams)</h3>
+                        <div class="word-cloud">
+                            <span style="font-size: 22px; background: rgba(233, 69, 96, 0.3);">too much</span>
+                            <span style="font-size: 22px; background: rgba(102, 126, 234, 0.3);">what watch</span>
+                            <span style="font-size: 20px; background: rgba(67, 233, 123, 0.3);">freedom expression</span>
+                            <span style="font-size: 18px;">content there</span>
+                            <span style="font-size: 18px;">ott platforms</span>
+                            <span style="font-size: 16px;">our culture</span>
+                            <span style="font-size: 16px;">sitting home</span>
+                            <span style="font-size: 16px;">middle class</span>
+                            <span style="font-size: 14px;">content shown</span>
+                            <span style="font-size: 14px;">uncensored content</span>
+                            <span style="font-size: 14px;">content suitable</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Rhetorical Device Usage</h3>
+                        <div class="theme-bar">
+                            <div class="theme-name">Personal Experience</div>
+                            <div class="theme-progress">
+                                <div class="theme-progress-fill" style="width: 13.3%; background: var(--gradient1);">13.3%</div>
+                            </div>
+                        </div>
+                        <div class="theme-bar">
+                            <div class="theme-name">Authority References</div>
+                            <div class="theme-progress">
+                                <div class="theme-progress-fill" style="width: 4.2%; background: var(--gradient2);">4.2%</div>
+                            </div>
+                        </div>
+                        <div class="theme-bar">
+                            <div class="theme-name">Concrete Examples</div>
+                            <div class="theme-progress">
+                                <div class="theme-progress-fill" style="width: 2.8%; background: var(--gradient3);">2.8%</div>
+                            </div>
+                        </div>
+                        <div class="theme-bar">
+                            <div class="theme-name">Rhetorical Questions</div>
+                            <div class="theme-progress">
+                                <div class="theme-progress-fill" style="width: 2.1%; background: var(--gradient4);">2.1%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="howto-box">
+                    <h4>📖 How to Read This</h4>
+                    <ul>
+                        <li><strong>Word cloud size</strong> = frequency of the phrase across all verbatims</li>
+                        <li><strong>"Too much"</strong> being largest = many respondents feel there's excess/overload in OTT content</li>
+                        <li><strong>"What watch"</strong> = phrase from "decide what to watch"—reflects personal choice framing</li>
+                        <li><strong>Low rhetorical device usage</strong> = respondents state opinions directly without sophisticated persuasion techniques</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-box">
+                    <h4>💡 Key Finding</h4>
+                    <p><strong>"Too much"</strong> is the single most common phrase—revealing a perception of content excess/overload. The tension is between this concern and personal choice ("what watch"). Only 2.8% cite concrete examples—most speak in generalities. This limits understanding of specific grievances.</p>
+                </div>
+                
+                <div class="recommendation-box">
+                    <h4>🎯 Actionable Recommendations</h4>
+                    <ul>
+                        <li><strong>For OTT Platforms:</strong> Address the "too much" perception—consider better curation, content discovery, or parental controls to combat overload feeling.</li>
+                        <li><strong>For Follow-up Research:</strong> Probe for specifics—when people say "too much," what exactly bothers them? Violence? Vulgarity? Quantity?</li>
+                        <li><strong>For Messaging:</strong> Mirror audience language—use "choice" and "quality" framing rather than abstract concepts.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Representative Verbatims -->
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient4);"><span class="analysis-number">7</span></div>
+                    <h2>Representative Verbatims by Analysis Type</h2>
+                </div>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <p style="color: var(--text-muted); line-height: 1.7;">Below are real verbatim responses illustrating each analytical dimension. Labels show how the NLP algorithms classified each response.</p>
+                </div>
+                
+                <div class="verbatim-grid">
+                    <div class="verbatim-card complex">
+                        <div class="verbatim-text">"Regulation is a double edged sword; while overall I am not for regulation; extreme content still needs to be censored. It would be better if the OTT platforms themselves created a body that would adhere to the guidelines set by themselves."</div>
+                        <div class="verbatim-meta">🧠 HIGH COMPLEXITY | ⚖️ Conditional Stance | 💡 Solution-Oriented | 📊 Q1: No</div>
+                    </div>
+                    <div class="verbatim-card complex">
+                        <div class="verbatim-text">"There should be appropriate ratings via an industry body, non profit or a commercial organization rather than through government agencies. I do not think it is the job of the government to be a warden!"</div>
+                        <div class="verbatim-meta">🧠 HIGH COMPLEXITY | 🗽 AUTONOMY Value | 💡 Comparative Reasoning | 📊 Q1: No</div>
+                    </div>
+                    <div class="verbatim-card negative">
+                        <div class="verbatim-text">"Too much of uncensored content on OTT. Many such content hurt religious and regional sentiments in India. A lot of content are inappropriate for children."</div>
+                        <div class="verbatim-meta">😤 FRUSTRATION | 🛡️ PROTECTION Value | 🔍 Consequential Reasoning | 📊 Q1: Yes</div>
+                    </div>
+                    <div class="verbatim-card positive">
+                        <div class="verbatim-text">"Let it be individual choice on what to watch and what not to watch. Individual consumption will drive the content."</div>
+                        <div class="verbatim-meta">😊 POSITIVE | 🗽 FREEDOM Value | 📋 Normative Reasoning | 📊 Q1: No</div>
+                    </div>
+                    <div class="verbatim-card neutral">
+                        <div class="verbatim-text">"Its like any other medium and like others this too have to have a regulation."</div>
+                        <div class="verbatim-meta">😐 NEUTRAL | ⚖️ ORDER Value | 📋 Simple Assertion | 📊 Q1: Yes</div>
+                    </div>
+                    <div class="verbatim-card neutral">
+                        <div class="verbatim-text">"India has a huge illiterate population and children in rural areas have access to internet and smart phones. They can watch anything and everything without any supervision."</div>
+                        <div class="verbatim-meta">😐 NEUTRAL | 🛡️ PROTECTION Value | 🔍 Causal Reasoning | 📊 Q1: Yes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 5: Platform Analysis (FULL ORIGINAL) -->
+        <div id="platforms" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient2);">📺</div>
+                    <h2>Q5: Which OTT Platform Should Be Banned?</h2>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Platform Mentions for Ban (n=86 responses)</div>
+                        <div class="chart-wrapper">
+                            <canvas id="platformChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Platform Analysis (Recoded Verbatims)</h3>
+                        <table class="data-table">
+                            <tr><th>Category</th><th>Mentions</th><th>% of Responses</th></tr>
+                            <tr><td>🟢 None / No Ban Needed</td><td>32</td><td><strong>37.2%</strong></td></tr>
+                            <tr><td>🔴 Netflix</td><td>17</td><td>19.8%</td></tr>
+                            <tr><td>🔵 All Platforms</td><td>10</td><td>11.6%</td></tr>
+                            <tr><td>🟣 Alt Balaji</td><td>5</td><td>5.8%</td></tr>
+                            <tr><td>🟠 Ullu</td><td>4</td><td>4.7%</td></tr>
+                            <tr><td>🔵 Amazon Prime</td><td>4</td><td>4.7%</td></tr>
+                            <tr><td>⚫ Adult Content (General)</td><td>4</td><td>4.7%</td></tr>
+                            <tr><td>📘 Other (Facebook, Sony, MX)</td><td>10</td><td>11.6%</td></tr>
+                        </table>
+                        
+                        <div class="insight-box">
+                            <h4>💡 Key Platform Insight</h4>
+                            <p><strong>37.2% explicitly say no platform should be banned</strong> — the largest single category. Netflix leads specific mentions (19.8%) due to visibility. Only 47.3% (86/182) responded at all, suggesting reluctance to name specific platforms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section animate-in delay-1">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient3);">⭐</div>
+                    <h2>Q3: Content Quality Rating Analysis</h2>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Content Quality Rating Distribution</div>
+                        <div class="chart-wrapper">
+                            <canvas id="qualityChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Quality Statistics</h3>
+                        <table class="data-table">
+                            <tr><td>Mean Rating</td><td><strong>6.39 / 10</strong></td></tr>
+                            <tr><td>Median Rating</td><td><strong>7 / 10</strong></td></tr>
+                            <tr><td>Standard Deviation</td><td>2.24</td></tr>
+                            <tr><td>Rating 8-10 (Excellent)</td><td>39.0%</td></tr>
+                            <tr><td>Rating 5-7 (Good)</td><td>46.2%</td></tr>
+                            <tr><td>Rating 0-4 (Poor)</td><td>14.8%</td></tr>
+                        </table>
+                        
+                        <div class="insight-box">
+                            <h4>💡 Quality Insight</h4>
+                            <p>Content quality is rated <strong>moderately positive</strong> (6.4/10). The distribution shows most are satisfied (mode at 8) but ~15% are critical.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 6: Clustering (FULL ORIGINAL WITH ALL DETAILS) -->
+        <div id="clustering" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient4);">🎯</div>
+                    <h2>K-Means Cluster Analysis (VERIFIED)</h2>
+                </div>
+                
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Using K-means clustering on attitude ratings (Q3 + Q4), we identified 3 distinct viewer segments with unique profiles and regulation stances. Scale: 1=Strongly Agree, 5=Strongly Disagree (lower = stronger agreement).</p>
+                
+                <div class="card-grid">
+                    <!-- Cluster 0 -->
+                    <div class="cluster-card">
+                        <div class="cluster-header">
+                            <div>
+                                <div class="cluster-size" style="color: #f5576c;">74</div>
+                                <div class="cluster-pct">43.5% of sample</div>
+                            </div>
+                            <div style="font-size: 40px;">👍</div>
+                        </div>
+                        <div class="cluster-bar">
+                            <div class="cluster-bar-fill" style="width: 43.5%; background: var(--gradient2);"></div>
+                        </div>
+                        <h3 style="color: #f5576c;">Cluster 0: Satisfied Pro-Regulators</h3>
+                        <table class="data-table" style="font-size: 13px;">
+                            <tr><td>Content Quality Rating</td><td><strong>7.23</strong> (Good)</td></tr>
+                            <tr><td>OTT Not Suitable for Children</td><td>2.35 (Agree)</td></tr>
+                            <tr><td>Govt Should Regulate</td><td>1.70 (Agree)</td></tr>
+                            <tr><td>Parents Responsible</td><td>1.82 (Agree)</td></tr>
+                            <tr><td>Spoiling Culture</td><td>2.64 (Neutral)</td></tr>
+                            <tr><td>Against Freedom</td><td>3.05 (Neutral)</td></tr>
+                        </table>
+                        <div class="insight-box" style="margin-top: 15px;">
+                            <h4>📊 Regulation Support: 85.1%</h4>
+                            <p>Like the content but want oversight. Moderate conservatives who see regulation as common sense, not censorship. This is the core pro-regulation base.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Cluster 1 -->
+                    <div class="cluster-card">
+                        <div class="cluster-header">
+                            <div>
+                                <div class="cluster-size" style="color: #4facfe;">47</div>
+                                <div class="cluster-pct">27.6% of sample</div>
+                            </div>
+                            <div style="font-size: 40px;">😤</div>
+                        </div>
+                        <div class="cluster-bar">
+                            <div class="cluster-bar-fill" style="width: 27.6%; background: var(--gradient3);"></div>
+                        </div>
+                        <h3 style="color: #4facfe;">Cluster 1: Critical Cultural Conservatives</h3>
+                        <table class="data-table" style="font-size: 13px;">
+                            <tr><td>Content Quality Rating</td><td><strong>4.06</strong> (Low - Critical!)</td></tr>
+                            <tr><td>OTT Not Suitable for Children</td><td>1.36 (Strongly Agree)</td></tr>
+                            <tr><td>Govt Should Regulate</td><td>1.57 (Agree)</td></tr>
+                            <tr><td>Parents Responsible</td><td>2.77 (Neutral)</td></tr>
+                            <tr><td>Spoiling Culture</td><td>1.74 (Agree)</td></tr>
+                            <tr><td>Against Freedom</td><td>4.47 (Disagree)</td></tr>
+                        </table>
+                        <div class="insight-box" style="margin-top: 15px;">
+                            <h4>📊 Regulation Support: 74.5%</h4>
+                            <p><strong>Most critical segment.</strong> Unhappy with content quality, strongly concerned about children & culture, firmly pro-regulation. They don't see regulation as anti-freedom.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Cluster 2 -->
+                    <div class="cluster-card">
+                        <div class="cluster-header">
+                            <div>
+                                <div class="cluster-size" style="color: #43e97b;">49</div>
+                                <div class="cluster-pct">28.8% of sample</div>
+                            </div>
+                            <div style="font-size: 40px;">🗽</div>
+                        </div>
+                        <div class="cluster-bar">
+                            <div class="cluster-bar-fill" style="width: 28.8%; background: var(--gradient4);"></div>
+                        </div>
+                        <h3 style="color: #43e97b;">Cluster 2: Liberal Freedom Advocates</h3>
+                        <table class="data-table" style="font-size: 13px;">
+                            <tr><td>Content Quality Rating</td><td><strong>7.71</strong> (Highest)</td></tr>
+                            <tr><td>OTT Not Suitable for Children</td><td>3.16 (Neutral)</td></tr>
+                            <tr><td>Govt Should Regulate</td><td>4.43 (Disagree)</td></tr>
+                            <tr><td>Parents Responsible</td><td>1.76 (Agree)</td></tr>
+                            <tr><td>Spoiling Culture</td><td>4.41 (Disagree)</td></tr>
+                            <tr><td>Against Freedom</td><td>1.90 (Agree)</td></tr>
+                        </table>
+                        <div class="insight-box" style="margin-top: 15px;">
+                            <h4>📊 Regulation Support: Only 24.5%</h4>
+                            <p>Love the content, trust parents to decide, see regulation as censorship. The anti-regulation base who believe in personal choice and creative freedom.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container animate-in delay-1">
+                    <div class="chart-title">📊 Cluster Regulation Stance Comparison</div>
+                    <div class="chart-wrapper small">
+                        <canvas id="clusterChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 7: Regression (FULL ORIGINAL) -->
+        <div id="regression" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient1);">📈</div>
+                    <h2>Logistic Regression: Predicting Regulation Support</h2>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Model Performance</h3>
+                        <div class="stat-card accent1" style="margin: 20px 0;">
+                            <div class="stat-number">80.2%</div>
+                            <div class="stat-label">Model Accuracy (n=162)</div>
+                        </div>
+                        <p style="color: var(--text-muted);">Using the 5 attitude statements (Q4), we can predict whether someone supports regulation with 80.2% accuracy.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Predictive Coefficients</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;">Negative coefficient = Increases support for regulation (because lower score = stronger agreement)</p>
+                        <table class="data-table">
+                            <tr><th>Predictor</th><th>Coefficient</th><th>Effect</th></tr>
+                            <tr><td>Govt Should Regulate (Q4.2)</td><td><strong>-0.783</strong></td><td>🔴 Strongest predictor</td></tr>
+                            <tr><td>Parents Responsible (Q4.3)</td><td>+0.327</td><td>🟢 Reduces support</td></tr>
+                            <tr><td>Not Suitable for Children (Q4.1)</td><td>+0.306</td><td>🟢 Reduces support</td></tr>
+                            <tr><td>Spoiling Culture (Q4.4)</td><td>-0.198</td><td>🔴 Increases support</td></tr>
+                            <tr><td>Against Freedom (Q4.5)</td><td>+0.062</td><td>⚪ Weak effect</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="chart-container animate-in delay-1">
+                    <div class="chart-title">📊 Coefficient Importance (Absolute Values)</div>
+                    <div class="chart-wrapper small">
+                        <canvas id="regressionChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card animate-in delay-2">
+                    <h3>🎯 Model Interpretation</h3>
+                    <div class="insight-box">
+                        <h4>💡 Key Finding</h4>
+                        <p>The <strong>strongest predictor is belief that government should regulate OTT</strong> (coef: -0.783). Direct attitude questions are more predictive than indirect concerns.</p>
+                    </div>
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <h4>💡 Parental Responsibility Paradox</h4>
+                        <p>Those who strongly agree "parents are responsible" are slightly LESS likely to support regulation (+0.327). This suggests: "If parents can control it, why do we need government?"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 8: Personas (FULL ORIGINAL) -->
+        <div id="personas" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient2);">👤</div>
+                    <h2>Viewer Personas</h2>
+                </div>
+                
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Based on cluster analysis, demographics, and verbatim themes, we've constructed 4 representative personas.</p>
+                
+                <div class="card-grid">
+                    <div class="persona-card">
+                        <div class="persona-avatar" style="background: var(--gradient2);">👨‍👩‍👧</div>
+                        <div class="persona-name">Rajan Sharma</div>
+                        <div class="persona-type">The Satisfied Pro-Regulator | Cluster 0</div>
+                        <div class="persona-traits">
+                            <span class="trait-tag">Male, 45-55</span>
+                            <span class="trait-tag">Maharashtra</span>
+                            <span class="trait-tag">Has Children</span>
+                            <span class="trait-tag">Pro-Regulation</span>
+                        </div>
+                        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 14px;">
+                            A corporate professional and father. Enjoys OTT content (rates 7/10) but believes regulation is sensible for child protection. Not ideological—just pragmatic.
+                        </p>
+                        <div class="persona-quote">
+                            "I should be asking, Why Not?? There should be some control otherwise the society will lose at the end."
+                        </div>
+                    </div>
+                    
+                    <div class="persona-card">
+                        <div class="persona-avatar" style="background: var(--gradient3);">😤</div>
+                        <div class="persona-name">Dr. K. Venkatesh</div>
+                        <div class="persona-type">The Critical Conservative | Cluster 1</div>
+                        <div class="persona-traits">
+                            <span class="trait-tag">Male, 60+</span>
+                            <span class="trait-tag">Chennai</span>
+                            <span class="trait-tag">Grandchildren</span>
+                            <span class="trait-tag">Strong Pro-Regulation</span>
+                        </div>
+                        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 14px;">
+                            Retired educator who rates OTT content poorly (4/10). Deeply concerned about cultural erosion and children's exposure. Wants strict oversight.
+                        </p>
+                        <div class="persona-quote">
+                            "Nudity, explicit content, language, sex and too much liberalism not in line with Indian culture."
+                        </div>
+                    </div>
+                    
+                    <div class="persona-card">
+                        <div class="persona-avatar" style="background: var(--gradient4);">👩‍💻</div>
+                        <div class="persona-name">Priya Desai</div>
+                        <div class="persona-type">The Liberal Freedom Advocate | Cluster 2</div>
+                        <div class="persona-traits">
+                            <span class="trait-tag">Female, 26-35</span>
+                            <span class="trait-tag">Bangalore</span>
+                            <span class="trait-tag">No Children</span>
+                            <span class="trait-tag">Anti-Regulation</span>
+                        </div>
+                        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 14px;">
+                            Tech professional and avid OTT viewer. Rates content highly (8/10). Believes parents can manage, regulation is censorship, and creativity should be free.
+                        </p>
+                        <div class="persona-quote">
+                            "It will take away the freedom of creativity which this platform gives to an artist. Let's not limit creative freedom."
+                        </div>
+                    </div>
+                    
+                    <div class="persona-card">
+                        <div class="persona-avatar" style="background: var(--gradient1);">🧑‍💼</div>
+                        <div class="persona-name">Amit Kapoor</div>
+                        <div class="persona-type">The Pragmatic Moderate</div>
+                        <div class="persona-traits">
+                            <span class="trait-tag">Male, 35-45</span>
+                            <span class="trait-tag">Delhi NCR</span>
+                            <span class="trait-tag">Young Children</span>
+                            <span class="trait-tag">Nuanced View</span>
+                        </div>
+                        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 14px;">
+                            Business owner who sees merit in both sides. Distrusts government overreach but wants industry self-regulation with clear guidelines.
+                        </p>
+                        <div class="persona-quote">
+                            "Regulation is a double edged sword. It would be better if the OTT platforms themselves created a body that adheres to guidelines set by themselves."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 9: Demographics (FULL ORIGINAL) -->
+        <div id="demographics" class="tab-content">
+            <div class="section animate-in">
+                <div class="section-header">
+                    <div class="section-icon" style="background: var(--gradient3);">📊</div>
+                    <h2>Sample Demographics</h2>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">👤 Gender Distribution</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="genderChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">📅 Age Distribution</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="ageDistChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="chart-container">
+                        <div class="chart-title">👶 Parental Status</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="childrenChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">🌍 Geographic Distribution</div>
+                        <div class="chart-wrapper small">
+                            <canvas id="geoChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-in delay-1">
+                    <h3>📋 Sample Profile Summary</h3>
+                    <table class="data-table">
+                        <tr><th>Characteristic</th><th>Distribution</th><th>Note</th></tr>
+                        <tr><td>Total Sample</td><td>n = 182</td><td>Complete responses</td></tr>
+                        <tr><td>Gender</td><td>Male 148 (85.5%), Female 25 (14.5%)</td><td>⚠️ Male skew</td></tr>
+                        <tr><td>Age</td><td>73% aged 41+ years</td><td>Mature professionals</td></tr>
+                        <tr><td>Parental Status</td><td>Yes: 147 (86%), No: 24 (14%)</td><td>Explains child protection focus</td></tr>
+                        <tr><td>Geography</td><td>India 91%, NRI 9%</td><td>Maharashtra, Telangana, Karnataka top states</td></tr>
+                    </table>
+                    
+                    <div class="insight-box">
+                        <h4>⚠️ Sample Limitations</h4>
+                        <p>This is a <strong>convenience sample</strong> of 182 respondents, skewed towards males (85%), parents (86%), and age 40+ (73%). Findings may not generalize to younger, non-parent, or female-majority populations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="logo-container" style="margin-bottom: 15px;">
+            <div id="footer-cube"></div>
+        </div>
+        <p style="font-size: 18px; font-weight: 600; color: var(--gold); margin-bottom: 8px;">insights3D</p>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Data driven, Digital, Decoded by AI</p>
+        <p>OTT Perception Survey Analysis | aneesh@insights3D.com | December 2025</p>
+        <p style="margin-top: 10px; font-size: 12px;">n = 182 | All numbers verified from source data</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Register datalabels plugin
+        Chart.register(ChartDataLabels);
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        Chart.defaults.color = '#a0a0a0';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        // Common datalabel config
+        const pctLabels = {
+            display: true,
+            color: '#fff',
+            font: { weight: 'bold', size: 11 },
+            formatter: (v) => v > 5 ? v.toFixed(1) + '%' : ''
+        };
+
+        // Q1 Chart
+        new Chart(document.getElementById('q1Chart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Yes (Favor)', 'No (Oppose)', 'No Opinion'],
+                datasets: [{ data: [114, 54, 14], backgroundColor: ['#43e97b', '#f5576c', '#4facfe'], borderWidth: 0, spacing: 4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } }, datalabels: { display: false } } }
+        });
+
+        // Parent Chart
+        new Chart(document.getElementById('parentChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Has Children', 'No Children'],
+                datasets: [
+                    { label: 'Yes', data: [63.3, 45.8], backgroundColor: '#43e97b' },
+                    { label: 'No', data: [29.3, 41.7], backgroundColor: '#f5576c' },
+                    { label: 'No Opinion', data: [7.5, 12.5], backgroundColor: '#4facfe' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, max: 100, ticks: { callback: v => v + '%' } } }, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } }, datalabels: pctLabels } }
+        });
+
+        // Age Chart
+        new Chart(document.getElementById('ageChart'), {
+            type: 'bar',
+            data: {
+                labels: ['19-25', '26-30', '31-40', '41-49', '50-60', '60+'],
+                datasets: [{ label: '% Supporting Regulation', data: [25, 44.4, 62.5, 64.8, 68.8, 52.9], backgroundColor: ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#fa709a', '#fee140'], borderRadius: 8 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.05)' } }, y: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { ...pctLabels, anchor: 'end', align: 'left' } } }
+        });
+
+        // Q4 Chart
+        new Chart(document.getElementById('q4Chart'), {
+            type: 'bar',
+            data: {
+                labels: ['Parents Responsible', 'Govt Should Regulate', 'Not Suitable Children', 'Spoiling Culture', 'Against Freedom'],
+                datasets: [
+                    { label: 'Agree Strongly', data: [72, 70, 48, 41, 24], backgroundColor: '#43e97b' },
+                    { label: 'Agree', data: [57, 35, 56, 30, 44], backgroundColor: '#4facfe' },
+                    { label: 'Neutral', data: [22, 22, 47, 49, 36], backgroundColor: '#a0a0a0' },
+                    { label: 'Disagree', data: [18, 22, 22, 29, 40], backgroundColor: '#fa709a' },
+                    { label: 'Disagree Strongly', data: [9, 29, 4, 29, 35], backgroundColor: '#f5576c' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' } }, y: { stacked: true, grid: { display: false } } }, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } }, datalabels: { display: false } } }
+        });
+
+        // Correlation Chart
+        new Chart(document.getElementById('corrChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Govt Reg ↔ Freedom', 'Quality ↔ Freedom', 'Child ↔ Culture', 'Parent ↔ Freedom'],
+                datasets: [{ label: 'Correlation (r)', data: [-0.565, -0.452, 0.449, 0.324], backgroundColor: ['#f5576c', '#f5576c', '#43e97b', '#43e97b'], borderRadius: 6 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { min: -0.7, max: 0.7, grid: { color: 'rgba(255,255,255,0.05)' } }, y: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: '#fff', font: { weight: 'bold' }, formatter: v => v.toFixed(2) } } }
+        });
+
+        // Complexity Chart
+        new Chart(document.getElementById('complexityChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Low 83.2%', 'Moderate 7.7%', 'High 9.1%'],
+                datasets: [{ data: [119, 11, 13], backgroundColor: ['#f5576c', '#4facfe', '#43e97b'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' }, datalabels: { display: false } } }
+        });
+
+        // Emotion Chart
+        new Chart(document.getElementById('emotionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Neutral 61.5%', 'Positive 20.3%', 'Frustration 15.4%', 'Concern 2.8%'],
+                datasets: [{ data: [88, 29, 22, 4], backgroundColor: ['#4facfe', '#43e97b', '#f5576c', '#fa709a'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' }, datalabels: { display: false } } }
+        });
+
+        // Intensity Chart
+        new Chart(document.getElementById('intensityChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Low (Calm) 84.6%', 'Moderate 13.3%', 'High 2.1%'],
+                datasets: [{ data: [121, 19, 3], backgroundColor: ['#43e97b', '#4facfe', '#f5576c'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' }, datalabels: { display: false } } }
+        });
+
+        // Reasoning Chart
+        new Chart(document.getElementById('reasoningChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Simple Assertion', 'Normative', 'Consequential', 'Causal', 'Comparative'],
+                datasets: [{ data: [60.1, 19.6, 10.5, 7.7, 2.1], backgroundColor: ['#667eea', '#f5576c', '#4facfe', '#43e97b', '#fa709a'], borderRadius: 8 }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: { y: { max: 70, ticks: { callback: v => v + '%' } }, x: { grid: { display: false } } },
+                plugins: { legend: { display: false }, datalabels: { ...pctLabels, anchor: 'end', align: 'top' } }
+            }
+        });
+
+        // Stance Q1 Chart
+        new Chart(document.getElementById('stanceQ1Chart'), {
+            type: 'bar',
+            data: {
+                labels: ['Pro-Regulation', 'Anti-Regulation', 'Conditional', 'Neutral'],
+                datasets: [
+                    { label: 'Q1=Yes', data: [100, 11.1, 33.3, 67.2], backgroundColor: '#43e97b' },
+                    { label: 'Q1=No', data: [0, 88.9, 66.7, 28.0], backgroundColor: '#f5576c' }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, max: 100, ticks: { callback: v => v + '%' } } },
+                plugins: { legend: { position: 'bottom' }, datalabels: pctLabels }
+            }
+        });
+
+        // Platform Chart
+        new Chart(document.getElementById('platformChart'), {
+            type: 'bar',
+            data: {
+                labels: ['None/No Ban', 'Netflix', 'All Platforms', 'Alt Balaji', 'Ullu', 'Amazon', 'Adult Content', 'Other'],
+                datasets: [{ label: 'Mentions', data: [32, 17, 10, 5, 4, 4, 4, 10], backgroundColor: ['#43e97b', '#e50914', '#f5576c', '#ff9900', '#9b59b6', '#4facfe', '#333', '#a0a0a0'], borderRadius: 8 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 10 }, anchor: 'end', align: 'top' } } }
+        });
+
+        // Quality Chart
+        new Chart(document.getElementById('qualityChart'), {
+            type: 'bar',
+            data: {
+                labels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+                datasets: [{ label: 'Count', data: [5, 2, 4, 10, 6, 34, 23, 27, 45, 18, 8], backgroundColor: ['#f5576c', '#f5576c', '#fa709a', '#fa709a', '#fa709a', '#fee140', '#fee140', '#43e97b', '#43e97b', '#43e97b', '#43e97b'], borderRadius: 4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 10 }, anchor: 'end', align: 'top' } } }
+        });
+
+        // Cluster Chart
+        new Chart(document.getElementById('clusterChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Cluster 0: Satisfied', 'Cluster 1: Critical', 'Cluster 2: Liberal'],
+                datasets: [
+                    { label: 'Yes', data: [85.1, 74.5, 24.5], backgroundColor: '#43e97b' },
+                    { label: 'No', data: [13.5, 19.1, 67.3], backgroundColor: '#f5576c' },
+                    { label: 'No Opinion', data: [1.4, 6.4, 8.2], backgroundColor: '#4facfe' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, max: 100, ticks: { callback: v => v + '%' } } }, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } }, datalabels: pctLabels } }
+        });
+
+        // Regression Chart
+        new Chart(document.getElementById('regressionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Govt Should Regulate', 'Parents Responsible', 'Not Suitable Children', 'Spoiling Culture', 'Against Freedom'],
+                datasets: [{ label: 'Coefficient Magnitude', data: [0.783, 0.327, 0.306, 0.198, 0.062], backgroundColor: ['#e94560', '#667eea', '#764ba2', '#f093fb', '#a0a0a0'], borderRadius: 8 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { max: 1, grid: { color: 'rgba(255,255,255,0.05)' } }, y: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: '#fff', font: { weight: 'bold' }, anchor: 'end', align: 'left', formatter: v => v.toFixed(3) } } }
+        });
+
+        // Gender Chart
+        new Chart(document.getElementById('genderChart'), {
+            type: 'doughnut',
+            data: { labels: ['Male', 'Female'], datasets: [{ data: [148, 25], backgroundColor: ['#4facfe', '#f093fb'], borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } }, datalabels: { display: false } } }
+        });
+
+        // Age Distribution Chart
+        new Chart(document.getElementById('ageDistChart'), {
+            type: 'bar',
+            data: {
+                labels: ['19-25', '26-30', '31-40', '41-49', '50-60', '60+'],
+                datasets: [{ label: 'Count', data: [4, 9, 32, 71, 48, 17], backgroundColor: ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#fa709a', '#fee140'], borderRadius: 6 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 10 }, anchor: 'end', align: 'top' } } }
+        });
+
+        // Children Chart
+        new Chart(document.getElementById('childrenChart'), {
+            type: 'doughnut',
+            data: { labels: ['Has Children', 'No Children'], datasets: [{ data: [147, 24], backgroundColor: ['#43e97b', '#f5576c'], borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } }, datalabels: { display: false } } }
+        });
+
+        // Geographic Chart
+        new Chart(document.getElementById('geoChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Maharashtra', 'Telangana', 'Karnataka', 'Tamil Nadu', 'NRI', 'Delhi NCR', 'UP', 'Kerala'],
+                datasets: [{ label: 'Respondents', data: [55, 20, 16, 15, 11, 9, 7, 6], backgroundColor: 'rgba(102, 126, 234, 0.7)', borderColor: '#667eea', borderWidth: 2, borderRadius: 6 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { grid: { color: 'rgba(255,255,255,0.05)' } }, y: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 10 }, anchor: 'end', align: 'left' } } }
+        });
+
+        // Cube rendering function for insights3D animated logo
+        function renderCube({ target, size = 50, emojis = ['📊','📈','🎬','📋','✨','🎯'] }) {
+          const root = document.querySelector(target);
+          if (!root) return;
+          const cube = document.createElement('div');
+          cube.className = 'cube';
+          cube.style.setProperty('--cube-size', size + 'px');
+          const faceClasses = ['front','back','left','right','top','bottom'];
+          faceClasses.forEach((cls, i) => {
+            const face = document.createElement('div');
+            face.className = 'cube-face ' + cls;
+            face.textContent = emojis[i] || '';
+            cube.appendChild(face);
+          });
+          root.innerHTML = '';
+          root.appendChild(cube);
+        }
+
+        // Render cubes for header and footer
+        renderCube({ target: '#header-cube', size: 50, emojis: ['📊','📈','🎬','📋','✨','🎯'] });
+        renderCube({ target: '#footer-cube', size: 35, emojis: ['📊','📈','🎬','📋','✨','🎯'] });
+    </script>
+</body>
+</html>
